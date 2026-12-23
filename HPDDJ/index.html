@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>DJ — С Днём Рождения!!!</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+
+    <body>
+
+        <!-- Фоновые световые пятна -->
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+        <div class="glow g3"></div>
+
+        <!-- Фоновый эквалайзер -->
+        <div class="eq-bg" id="eqBg"></div>
+
+        <section class="hero">
+        <div class="vinyl" aria-hidden="true">
+            <img class="photo" src="./image/avatar.jpg" alt="Фото"
+                onerror="this.style.display='none'">
+        </div>
+        <p class="subtitle">Today we celebrate the sound</p>
+        <h1>DJ — С Днём Рождения</h1>
+        <p class="tagline">
+            Тот, кто превращает тишину в ритм, а ночь — в историю)
+            Сегодня все треки мира звучат только для тебя)
+        </p>
+        <button class="play-btn" id="playBtn">Поставить поздравление</button>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee">
+            <span>HAPPY BIRTHDAY</span>
+            <span>DJ.borisolaff</span>
+            <span>PLAY IT LOUD</span>
+            <span>DJ.borisolaff</span>
+            <span>HAPPY BIRTHDAY</span>
+            <span>DJ.borisolaff</span>
+            <span>PLAY IT LOUD</span>
+            <span>DJ.borisolaff</span>
+        </div>
+        </div>
+
+        <section class="content-happy">
+        <h2 class="section-title">Твой <span>сет-лист</span> на сегодня</h2>
+        <p class="section-lead">
+            Каждый трек — это пожелание. Поставь на репит и наслаждайся)
+        </p>
+        <div class="tracks">
+            <div class="track">
+            <div class="num">01 / BASS</div>
+            <h3>Громкий бас</h3>
+            <p>Пусть жизнь звучит так же мощно, как твой любимый сабвуфер)</p>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="track">
+            <div class="num">02 / DROP</div>
+            <h3>Идеальный дроп</h3>
+            <p>Пусть каждый твой день срывает танцпол от счастья)</p>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="track">
+            <div class="num">03 / MIX</div>
+            <h3>Чистый микс</h3>
+            <p>Работа, отдых и мечты — всё сведено в идеальную гармонию)</p>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="track">
+            <div class="num">04 / LOOP</div>
+            <h3>Вечный луп</h3>
+            <p>Пусть удача зациклится и не выключается никогда)</p>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+        </div>
+        </section>
+
+        <section>
+        <div class="congrats">
+            <h2>С Днём Рождения, <em>маэстро</em>!</h2>
+            <p>
+            Ты — человек, который знает, как заставить сердце биться в такт:)
+            Твои сеты — это не просто музыка, это эмоции, которые остаются с нами:)
+            </p>
+            <p>
+            Желаю тебе бесконечного драйва, верных слушателей и треков,
+            которые становятся хитами:) Пусть пульт всегда будет под рукой,
+            а жизнь — в идеальном ритме:)
+            </p>
+            <p class="sign">Поздравляю!!!</p>
+        </div>
+        </section>
+
+        <section class="pre-footer">
+        <h2 class="section-title">Цифры <span>сегодняшнего</span> вечера</h2>
+        <p class="section-lead">Немного статистики в честь праздника)</p>
+        <div class="facts">
+            <div class="fact">
+            <div class="val">120</div>
+            <div class="lbl">BPM счастья</div>
+            </div>
+            <div class="fact">
+            <div class="val">∞</div>
+            <div class="lbl">Треков впереди</div>
+            </div>
+            <div class="fact">
+            <div class="val">1</div>
+            <div class="lbl">Легендарный DJ.borisolaff</div>
+            </div>
+            <div class="fact">
+            <div class="val">24/7</div>
+            <div class="lbl">Громкость</div>
+            </div>
+        </div>
+        </section>
+
+        <footer>
+        Сделано с любовью к музыке от Пашки <span class="dot"></span> С Днём Рождения, DJ
+        </footer>
+
+        <audio id="audio" preload="auto"></audio>
+
+        <script src="./app.js"></script>
+    </body>
+</html>
