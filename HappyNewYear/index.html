@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С наступающим Новым 2027 годом! — Зимняя сказка</title>
+  <meta name="description" content="Интерактивная новогодняя визитка: поздравление, обратный отсчёт до Нового года, ёлка желаний и новогодняя открытка с тёплыми словами.">
+  <meta name="theme-color" content="#060a16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="С наступающим Новым годом! — Зимняя сказка">
+  <meta property="og:description" content="Поздравление, обратный отсчёт, ёлка желаний и новогодняя открытка с тёплыми словами.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style/normalize.css">
+  <link rel="stylesheet" href="style/fonts.css">
+  <link rel="stylesheet" href="style/main.css">
+  <script src="app/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Библиотека SVG-иконок -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="icon-star-four" viewBox="0 0 24 24">
+        <path d="M12 1.8c.75 5.5 4.7 9.45 10.2 10.2-5.5.75-9.45 4.7-10.2 10.2-.75-5.5-4.7-9.45-10.2-10.2C7.3 11.25 11.25 7.3 12 1.8Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-star-eight" viewBox="0 0 24 24">
+        <polygon points="12,1.5 13.3,8.86 19.42,4.58 15.14,10.7 22.5,12 15.14,13.3 19.42,19.42 13.3,15.14 12,22.5 10.7,15.14 4.58,19.42 8.86,13.3 1.5,12 8.86,10.7 4.58,4.58 10.7,8.86" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="M10.5 3.2c.48 4.4 2.72 6.64 7.12 7.12-4.4.48-6.64 2.72-7.12 7.12-.48-4.4-2.72-6.64-7.12-7.12 4.4-.48 6.64-2.72 7.12-7.12ZM18.3 14.2c.2 2.04 1.26 3.1 3.3 3.3-2.04.2-3.1 1.26-3.3 3.3-.2-2.04-1.26-3.1-3.3-3.3 2.04-.2 3.1-1.26 3.3-3.3ZM5.2 15.9c.16 1.52.94 2.3 2.46 2.46-1.52.16-2.3.94-2.46 2.46-.16-1.52-.94-2.3-2.46-2.46 1.52-.16 2.3-.94 2.46-2.46Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4.5v15M5.8 13.3 12 19.5l6.2-6.2"/>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19.5v-15M5.8 10.7 12 4.5l6.2 6.2"/>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20.2C10.2 19 4 14.6 4 9.7 4 7.2 5.9 5.4 8.2 5.4c1.6 0 3 .9 3.8 2.3.8-1.4 2.2-2.3 3.8-2.3 2.3 0 4.2 1.8 4.2 4.3 0 4.9-6.2 9.3-8 10.5Z"/>
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 11.2 12 4l8.5 7.2M5.6 9.9V20h12.8V9.9M9.8 20v-5.4h4.4V20"/>
+      </symbol>
+      <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3 5.3-2.1Z"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 4.8 6v5.4c0 4.5 3 7.9 7.2 9.8 4.2-1.9 7.2-5.3 7.2-9.8V6L12 3Z"/>
+        <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+      </symbol>
+      <symbol id="icon-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/>
+        <path d="M12 6.1 9.8 3.9M12 6.1l2.2-2.2M12 17.9l-2.2 2.2M12 17.9l2.2 2.2M6.7 9.3l-2.7.3M6.7 9.3 5.7 6.8M17.3 14.7l2.7-.3M17.3 14.7l1 2.5M6.7 14.7l-2.7-.3M6.7 14.7l-1 2.5M17.3 9.3l2.7.3M17.3 9.3l1-2.5"/>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5"/>
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5v5h3.5l4.5 4V5.5l-4.5 4H4Z"/>
+        <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <canvas class="snow" id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a class="brand" href="#top" aria-label="Зимняя сказка — в начало страницы">
+        <span class="brand__text">
+          <span class="brand__name">Зимняя сказка</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#greeting">Поздравление</a>
+        <a href="#wishes">Ёлка желаний</a>
+        <a href="#postcard">Открытка</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Фоновая мелодия" title="Включить фоновую мелодию">
+          <svg class="sound-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-volume"></use></svg>
+          <span class="sound-btn__label">Мелодия</span>
+          <span class="sound-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="menu-btn" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__aurora hero__aurora--one"></div>
+          <div class="hero__aurora hero__aurora--two"></div>
+          <div class="hero__aurora hero__aurora--three"></div>
+          <div class="hero__stars" id="star-field"></div>
+          <svg class="hero__moon" viewBox="0 0 120 120" focusable="false">
+            <defs>
+              <radialGradient id="moon-gradient" cx="38%" cy="35%" r="75%">
+                <stop offset="0" stop-color="#fff8e6"/>
+                <stop offset=".55" stop-color="#f1d9a2"/>
+                <stop offset="1" stop-color="#cba35e"/>
+              </radialGradient>
+              <mask id="moon-mask">
+                <rect width="120" height="120" fill="#000"/>
+                <circle cx="58" cy="62" r="35" fill="#fff"/>
+                <circle cx="75" cy="48" r="31" fill="#000"/>
+              </mask>
+            </defs>
+            <circle cx="58" cy="62" r="35" fill="url(#moon-gradient)" mask="url(#moon-mask)"/>
+          </svg>
+          <div class="hero__spotlight"></div>
+        </div>
+
+        <div class="hanging hanging--left" aria-hidden="true">
+          <span class="hanging__thread"></span>
+          <svg class="hanging__ornament" viewBox="0 0 80 124" focusable="false">
+            <defs>
+              <linearGradient id="orn-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff1c9"/>
+                <stop offset=".38" stop-color="#e7bd6d"/>
+                <stop offset=".78" stop-color="#ad7a36"/>
+                <stop offset="1" stop-color="#7d5220"/>
+              </linearGradient>
+              <linearGradient id="orn-cap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbe7b6"/>
+                <stop offset="1" stop-color="#a77938"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="10" r="5" fill="none" stroke="#e8c57b" stroke-width="1.4"/>
+            <rect x="32" y="12" width="16" height="18" rx="4" fill="url(#orn-cap)"/>
+            <circle cx="40" cy="64" r="36" fill="url(#orn-gold)"/>
+            <circle cx="40" cy="64" r="29" fill="none" stroke="rgba(255,246,220,.3)" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <path d="M18 55C21 41 32 34 45 34" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="none" stroke="#fff3d4" stroke-width="1.4" stroke-linecap="round" opacity=".72">
+              <path d="M40 49v30M27 56l26 16M53 56 27 72"/>
+              <path d="M40 55l-4-4M40 55l4-4M40 73l-4 4M40 73l4 4M32 58.5l-5 .5M32 58.5l.5-4.5M48 69.5l5-.5M48 69.5l-.5 4.5M32 69.5l-5-.5M32 69.5l.5 4.5M48 58.5l5 .5M48 58.5l-.5-4.5"/>
+            </g>
+            <circle cx="40" cy="64" r="3" fill="#fff7e3"/>
+            <ellipse cx="28" cy="51" rx="5" ry="3" fill="rgba(255,255,255,.35)" transform="rotate(-35 28 51)"/>
+          </svg>
+        </div>
+
+        <div class="hanging hanging--right" aria-hidden="true">
+          <span class="hanging__thread"></span>
+          <svg class="hanging__ornament" viewBox="0 0 80 124" focusable="false">
+            <defs>
+              <linearGradient id="orn-ruby" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffc0c0"/>
+                <stop offset=".38" stop-color="#d45a67"/>
+                <stop offset=".78" stop-color="#8e263b"/>
+                <stop offset="1" stop-color="#5c1428"/>
+              </linearGradient>
+              <linearGradient id="orn-cap-ruby" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbe7b6"/>
+                <stop offset="1" stop-color="#a77938"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="10" r="5" fill="none" stroke="#e8c57b" stroke-width="1.4"/>
+            <rect x="32" y="12" width="16" height="18" rx="4" fill="url(#orn-cap-ruby)"/>
+            <circle cx="40" cy="64" r="36" fill="url(#orn-ruby)"/>
+            <circle cx="40" cy="64" r="29" fill="none" stroke="rgba(255,236,220,.3)" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <path d="M18 55C21 41 32 34 45 34" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 45c5 8 9 12 9 17a9 9 0 0 1-18 0c0-5 4-9 9-17Z" fill="none" stroke="#ffe9c4" stroke-width="1.5" stroke-linejoin="round" opacity=".8"/>
+            <path d="M40 61c1.5 2.5 2.8 3.8 2.8 5.4a2.8 2.8 0 0 1-5.6 0c0-1.6 1.3-2.9 2.8-5.4Z" fill="#ffe9c4" opacity=".8"/>
+            <ellipse cx="28" cy="51" rx="5" ry="3" fill="rgba(255,255,255,.35)" transform="rotate(-35 28 51)"/>
+          </svg>
+        </div>
+
+        <svg class="hero__landscape" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="hill-back" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#132445"/>
+              <stop offset="1" stop-color="#0a1730"/>
+            </linearGradient>
+            <linearGradient id="hill-mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d1c38"/>
+              <stop offset="1" stop-color="#071124"/>
+            </linearGradient>
+            <linearGradient id="hill-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#08101f"/>
+              <stop offset="1" stop-color="#04070f"/>
+            </linearGradient>
+            <linearGradient id="snow-edge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b9d7f5" stop-opacity="0"/>
+              <stop offset=".25" stop-color="#b9d7f5" stop-opacity=".35"/>
+              <stop offset=".7" stop-color="#b9d7f5" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#b9d7f5" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="window-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd88a" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#ffd88a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="window-light" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe9b3"/>
+              <stop offset="1" stop-color="#f3ad52"/>
+            </linearGradient>
+            <g id="pine">
+              <path d="M0 -200 L27 -118 L15 -118 L39 -74 L23 -74 L49 -22 L7 -22 L7 0 L-7 0 L-7 -22 L-49 -22 L-23 -74 L-39 -74 L-15 -118 L-27 -118 Z" fill="currentColor"/>
+              <path d="M0 -200 L-27 -118 L-15 -118 L-39 -74 L-23 -74 L-49 -22 L-7 -22 L-7 0 L0 0 Z" fill="#cfe6ff" opacity=".07"/>
+            </g>
+          </defs>
+
+          <!-- Дальний хребет -->
+          <path d="M0 286C120 250 230 270 340 252 480 228 580 268 710 258 860 246 980 214 1120 238 1240 258 1340 250 1440 232L1440 460 0 460Z" fill="url(#hill-back)" opacity=".78"/>
+
+          <!-- Дальние ели -->
+          <g>
+            <use href="#pine" class="pine pine--far" transform="translate(112 306) scale(.36)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(168 314) scale(.28)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(388 332) scale(.32)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(446 322) scale(.4)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(628 318) scale(.32)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(1156 318) scale(.34)"/>
+            <use href="#pine" class="pine pine--far" transform="translate(1224 326) scale(.28)"/>
+          </g>
+
+          <!-- Средний план -->
+          <path d="M0 342C160 304 330 356 520 334 710 312 880 354 1080 328 1220 310 1340 326 1440 306L1440 460 0 460Z" fill="url(#hill-mid)"/>
+          <path d="M0 342C160 304 330 356 520 334 710 312 880 354 1080 328 1220 310 1340 326 1440 306" fill="none" stroke="url(#snow-edge)" stroke-width="1.5"/>
+
+          <!-- Деревня -->
+          <g class="village">
+            <circle cx="778" cy="339" r="22" fill="url(#window-halo)"/>
+            <circle cx="806" cy="339" r="22" fill="url(#window-halo)"/>
+            <rect x="808" y="298" width="9" height="26" fill="#0c1930"/>
+            <rect x="806" y="295" width="13" height="5" rx="2" fill="#d6e6f7"/>
+            <rect x="762" y="326" width="58" height="28" rx="1.5" fill="#101d36"/>
+            <path d="M753 329 791 301l38 28Z" fill="#182b4b"/>
+            <path d="M754 328 791 301l20 14c-9-3-17-1-25 4l-27 11c-3 1-5 1-5-2Z" fill="#d6e6f7" opacity=".85"/>
+            <rect x="771" y="333" width="11" height="15" rx="1" fill="url(#window-light)"/>
+            <rect x="798" y="333" width="11" height="15" rx="1" fill="url(#window-light)"/>
+            <path d="M776.5 333v15M771 340.5h11M803.5 333v15M798 340.5h11" stroke="#152440" stroke-width="1.2"/>
+
+            <circle cx="883" cy="337" r="28" fill="url(#window-halo)"/>
+            <circle cx="921" cy="337" r="28" fill="url(#window-halo)"/>
+            <circle cx="902" cy="304" r="20" fill="url(#window-halo)"/>
+            <rect x="925" y="278" width="10" height="34" fill="#0c1930"/>
+            <rect x="923" y="275" width="14" height="5" rx="2" fill="#d6e6f7"/>
+            <rect x="860" y="314" width="84" height="46" rx="1.5" fill="#14233f"/>
+            <path d="M850 320 902 281l52 39Z" fill="#1b3052"/>
+            <path d="M851 319 902 281l23 17c-12-5-23-3-33 3l-30 16c-6 3-11 4-11 2Z" fill="#dbe9f8" opacity=".9"/>
+            <circle cx="902" cy="303" r="4.5" fill="url(#window-light)"/>
+            <rect x="874" y="329" width="15" height="21" rx="1" fill="url(#window-light)"/>
+            <rect x="915" y="329" width="15" height="21" rx="1" fill="url(#window-light)"/>
+            <path d="M881.5 329v21M874 339.5h15M922.5 329v21M915 339.5h15" stroke="#14233f" stroke-width="1.3"/>
+
+            <circle cx="1010" cy="343" r="19" fill="url(#window-halo)"/>
+            <circle cx="1030" cy="343" r="19" fill="url(#window-halo)"/>
+            <rect x="1038" y="308" width="7" height="24" fill="#0c1930"/>
+            <rect x="1036" y="305" width="11" height="4" rx="1.5" fill="#d6e6f7"/>
+            <rect x="995" y="330" width="48" height="24" rx="1.5" fill="#12203a"/>
+            <path d="M987 333 1019 310l32 23Z" fill="#1c3050"/>
+            <path d="M988 332 1019 310l15 11c-8-3-15-2-22 2l-19 10c-4 2-6 1-5-1Z" fill="#d6e6f7" opacity=".82"/>
+            <rect x="1005" y="337" width="10" height="13" rx="1" fill="url(#window-light)"/>
+            <rect x="1025" y="337" width="10" height="13" rx="1" fill="url(#window-light)"/>
+            <path d="M1010 337v13M1005 343.5h10M1030 337v13M1025 343.5h10" stroke="#152440" stroke-width="1.1"/>
+          </g>
+
+          <!-- Ели среднего плана -->
+          <g>
+            <use href="#pine" class="pine pine--mid" transform="translate(68 398) scale(.78)"/>
+            <use href="#pine" class="pine pine--mid" transform="translate(148 404) scale(1)"/>
+            <use href="#pine" class="pine pine--mid2" transform="translate(232 392) scale(.68)"/>
+            <use href="#pine" class="pine pine--mid" transform="translate(296 376) scale(.44)"/>
+            <use href="#pine" class="pine pine--mid2" transform="translate(704 358) scale(.34)"/>
+            <use href="#pine" class="pine pine--mid" transform="translate(1138 362) scale(.38)"/>
+            <use href="#pine" class="pine pine--mid" transform="translate(1242 388) scale(.62)"/>
+            <use href="#pine" class="pine pine--mid2" transform="translate(1334 402) scale(.9)"/>
+            <use href="#pine" class="pine pine--mid" transform="translate(1414 398) scale(.74)"/>
+          </g>
+
+          <!-- Передний сугроб -->
+          <path d="M0 408C230 376 420 420 680 408 910 398 1150 436 1440 392L1440 460 0 460Z" fill="url(#hill-front)"/>
+          <path d="M0 408C230 376 420 420 680 408 910 398 1150 436 1440 392" fill="none" stroke="url(#snow-edge)" stroke-width="1.5"/>
+
+          <!-- Ели на переднем плане -->
+          <g>
+            <use href="#pine" class="pine pine--front" transform="translate(22 466) scale(.92)"/>
+            <use href="#pine" class="pine pine--front" transform="translate(1408 468) scale(.86)"/>
+            <use href="#pine" class="pine pine--front" transform="translate(1282 472) scale(.5)"/>
+          </g>
+        </svg>
+
+        <div class="hero__content">
+
+          <h1 class="hero__title hero-in" id="hero-title" style="--d:.15s" aria-label="С наступающим Новым 2027 годом!">
+            <span class="hero__title-top" data-title-prefix>С наступающим</span>
+            <span class="hero__title-main"><span class="hero__title-adj">Новым </span><em>годом!</em></span>
+            <span class="hero__title-year"><span data-new-year>2027</span></span>
+          </h1>
+
+          <p class="hero__subtitle hero-in" style="--d:.3s">
+            Пусть новый год станет началом чего&#8209;то светлого, тёплого и очень хорошего:)
+          </p>
+
+          <div class="hero__actions hero-in" style="--d:.42s">
+            <a class="btn btn--primary" href="#greeting">
+              <span>Открыть поздравление</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-arrow-down"></use></svg>
+              </span>
+            </a>
+            <a class="btn btn--ghost" href="#wishes" data-random-wish>
+              <svg class="btn__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star-four"></use></svg>
+              <span>Загадать желание</span>
+            </a>
+          </div>
+
+          <div class="countdown hero-in" id="countdown" style="--d:.56s" role="timer" aria-label="Обратный отсчёт до Нового года">
+            <p class="countdown__caption" data-countdown-caption>До Нового года осталось</p>
+            <div class="countdown__grid">
+              <div class="countdown__item">
+                <span class="countdown__value" data-countdown="days">--</span>
+                <span class="countdown__label" data-countdown-label="days">дней</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__item">
+                <span class="countdown__value" data-countdown="hours">--</span>
+                <span class="countdown__label" data-countdown-label="hours">часов</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__item">
+                <span class="countdown__value" data-countdown="minutes">--</span>
+                <span class="countdown__label" data-countdown-label="minutes">минут</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__item">
+                <span class="countdown__value" data-countdown="seconds">--</span>
+                <span class="countdown__label" data-countdown-label="seconds">секунд</span>
+              </div>
+            </div>
+            <div class="countdown__done">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star-four"></use></svg>
+              <span>Волшебство уже началось</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="hero__scroll" href="#greeting" aria-label="Перейти к поздравлению">
+          <span class="hero__scroll-text">Листайте</span>
+          <span class="hero__scroll-line" aria-hidden="true"><i></i></span>
+        </a>
+      </section>
+
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon__track">
+          <div class="ribbon__group">
+            <span class="ribbon__item">Счастье</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Здоровье</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Удача</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Любовь</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Вдохновение</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Тепло близких</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Смелые мечты</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Чудеса каждый день</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+          </div>
+          <div class="ribbon__group">
+            <span class="ribbon__item">Счастье</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Здоровье</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Удача</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Любовь</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Вдохновение</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Тепло близких</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Смелые мечты</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+            <span class="ribbon__item">Чудеса каждый день</span>
+            <svg class="ribbon__star" viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+          </div>
+        </div>
+      </div>
+
+      <section class="greeting section" id="greeting" aria-labelledby="greeting-title">
+        <div class="container">
+          <div class="greeting__grid">
+            <div class="greeting__copy reveal">
+              <p class="kicker">Поздравление</p>
+              <h2 class="section__title" id="greeting-title">Пусть новый год <em>исполнит</em> самое важное</h2>
+
+              <div class="greeting__text">
+                <p>Этот год был разным: в нём были громкие победы и тихие вечера, смелые планы и неожиданные повороты. Но всё это уже стало частью вашей истории.</p>
+                <p>В новом году хочется пожелать главного: чтобы близкие были рядом, здоровье не подводило, а дела находили верное направление. Пусть то, о чём вы мечтали долго и молча, наконец постучится в дверь!</p>
+                <p>Берегите тепло в доме, смелость — в сердце, а любопытство — в глазах. Всё остальное обязательно приложится!</p>
+              </div>
+
+              <div class="greeting__signature">
+                <span class="signature-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg>
+                </span>
+                <span class="signature-text">
+                  <span class="signature-script">С теплом и верой в чудеса,</span>
+                  <span class="signature-role">ваша «Зимняя сказка»</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="greeting__visual reveal" style="--reveal-delay:140ms">
+              <svg class="greeting__float greeting__float--one" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star-four"></use></svg>
+              <svg class="greeting__float greeting__float--two" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+
+              <div class="postcard" id="greeting-postcard">
+                <div class="postcard__layer postcard__layer--back" aria-hidden="true"></div>
+                <div class="postcard__layer postcard__layer--mid" aria-hidden="true"></div>
+
+                <div class="postcard__front">
+                  <div class="postcard__top">
+                    <span class="postcard__no">Открытка - <span data-new-year>2027</span></span>
+                    <span class="postcard__tag">с любовью</span>
+                  </div>
+
+                  <div class="postcard__art" aria-hidden="true">
+                    <svg viewBox="0 0 320 250" fill="none" focusable="false">
+                      <defs>
+                        <radialGradient id="pc-glow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0" stop-color="#f6d892" stop-opacity=".4"/>
+                          <stop offset=".55" stop-color="#e4b860" stop-opacity=".12"/>
+                          <stop offset="1" stop-color="#e4b860" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="pc-star" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" stop-color="#fff3d0"/>
+                          <stop offset=".5" stop-color="#e9c377"/>
+                          <stop offset="1" stop-color="#b8863e"/>
+                        </linearGradient>
+                        <linearGradient id="pc-orbit" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0" stop-color="#e8c57b" stop-opacity="0"/>
+                          <stop offset=".5" stop-color="#f8e3b0"/>
+                          <stop offset="1" stop-color="#e8c57b" stop-opacity="0"/>
+                        </linearGradient>
+                        <path id="pc-spark" d="M0-9C.8-2.6 2.6-.8 9 0 2.6.8.8 2.6 0 9-.8 2.6-2.6.8-9 0-2.6-.8-.8-2.6 0-9Z"/>
+                      </defs>
+
+                      <circle cx="160" cy="125" r="118" fill="url(#pc-glow)"/>
+                      <circle cx="160" cy="125" r="93" stroke="rgba(232,197,123,.26)" stroke-width="1"/>
+                      <circle cx="160" cy="125" r="106" stroke="rgba(232,197,123,.24)" stroke-width="1" stroke-dasharray="1 8" stroke-linecap="round"/>
+                      <ellipse cx="160" cy="125" rx="136" ry="43" stroke="url(#pc-orbit)" stroke-width="1.2" transform="rotate(-20 160 125)"/>
+                      <ellipse cx="160" cy="125" rx="128" ry="52" stroke="rgba(153,213,255,.22)" stroke-width="1" stroke-dasharray="3 7" transform="rotate(24 160 125)"/>
+
+                      <g class="postcard__star">
+                        <path d="M160 22C165 86 182 108 244 125 182 142 165 164 160 228 155 164 138 142 76 125 138 108 155 86 160 22Z" fill="url(#pc-star)"/>
+                        <path d="M160 62C164 100 178 118 214 125 178 132 164 150 160 188 156 150 142 132 106 125 142 118 156 100 160 62Z" fill="url(#pc-star)" transform="rotate(45 160 125)" opacity=".88"/>
+                        <circle cx="160" cy="125" r="15" fill="rgba(255,247,227,.16)"/>
+                        <circle cx="160" cy="125" r="21" stroke="rgba(255,247,227,.45)" stroke-width="1"/>
+                        <circle cx="160" cy="125" r="8" fill="#fff7e3"/>
+                      </g>
+
+                      <use href="#pc-spark" transform="translate(52 58) scale(.8)" fill="#f4d79c"/>
+                      <use href="#pc-spark" transform="translate(268 72) scale(.55)" fill="#cfe8ff"/>
+                      <use href="#pc-spark" transform="translate(286 170) scale(.95)" fill="#f4d79c"/>
+                      <use href="#pc-spark" transform="translate(42 184) scale(.55)" fill="#cfe8ff"/>
+                      <use href="#pc-spark" transform="translate(104 38) scale(.38)" fill="#fff3d4"/>
+                      <use href="#pc-spark" transform="translate(230 36) scale(.45)" fill="#f4d79c"/>
+                      <circle cx="74" cy="102" r="1.6" fill="#cfe8ff"/>
+                      <circle cx="246" cy="172" r="1.8" fill="#cfe8ff"/>
+                      <circle cx="210" cy="214" r="1.3" fill="#f4d79c"/>
+                      <circle cx="96" cy="212" r="1.4" fill="#f4d79c"/>
+                      <circle cx="300" cy="118" r="1.2" fill="#fff3d4"/>
+                      <circle cx="22" cy="132" r="1.2" fill="#fff3d4"/>
+                    </svg>
+                  </div>
+
+                  <p class="postcard__quote">Пусть чудо<br><em>начнётся</em> сегодня</p>
+
+                  <div class="postcard__bottom">
+                    <span class="postcard__from">Для самых близких</span>
+                    <span class="postcard__seal" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wishes section" id="wishes" aria-labelledby="wishes-title">
+        <div class="container">
+          <div class="section__head section__head--center reveal">
+            <h2 class="section__title" id="wishes-title">Ёлка <em>желаний</em></h2>
+            <p class="section__lead">Шесть шаров — шесть посланий на новый год. Нажмите на тот, что приглянулся, и узнайте, что он приготовил именно для вас.</p>
+          </div>
+
+          <div class="wishes__grid">
+            <div class="tree-stage reveal" id="tree-stage">
+              <span class="tree-stage__orbit tree-stage__orbit--one" aria-hidden="true"></span>
+              <span class="tree-stage__orbit tree-stage__orbit--two" aria-hidden="true"></span>
+
+              <svg class="tree" viewBox="0 0 520 610" role="img" aria-label="Новогодняя ёлка с шестью шарами желаний" focusable="false">
+                <defs>
+                  <linearGradient id="tree-fill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1e5a53"/>
+                    <stop offset=".42" stop-color="#113b3a"/>
+                    <stop offset="1" stop-color="#082023"/>
+                  </linearGradient>
+                  <linearGradient id="tree-rim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f0d391" stop-opacity=".55"/>
+                    <stop offset=".5" stop-color="#e8c57b" stop-opacity=".2"/>
+                    <stop offset="1" stop-color="#e8c57b" stop-opacity=".06"/>
+                  </linearGradient>
+                  <linearGradient id="tree-trunk" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#3f2d22"/>
+                    <stop offset=".5" stop-color="#6a4c33"/>
+                    <stop offset="1" stop-color="#2a1e19"/>
+                  </linearGradient>
+                  <linearGradient id="tree-star-fill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff6dc"/>
+                    <stop offset=".5" stop-color="#edc97f"/>
+                    <stop offset="1" stop-color="#b27e36"/>
+                  </linearGradient>
+                  <radialGradient id="tree-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#f3d58f" stop-opacity=".42"/>
+                    <stop offset=".45" stop-color="#e3bd70" stop-opacity=".14"/>
+                    <stop offset="1" stop-color="#e3bd70" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="gift-red" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#9d3345"/>
+                    <stop offset="1" stop-color="#4d1728"/>
+                  </linearGradient>
+                  <linearGradient id="gift-blue" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#28518a"/>
+                    <stop offset="1" stop-color="#122749"/>
+                  </linearGradient>
+                </defs>
+
+                <circle cx="260" cy="300" r="255" fill="url(#tree-halo)"/>
+                <ellipse cx="260" cy="576" rx="204" ry="19" fill="#02050c" opacity=".7"/>
+
+                <!-- Ствол -->
+                <path d="M225 530h70v42q0 12-12 12h-46q-12 0-12-12Z" fill="url(#tree-trunk)"/>
+
+                <!-- Крона -->
+                <path d="M260 98C276 130 302 176 316 202 336 206 360 209 384 210 360 246 340 274 348 296 376 300 404 306 432 312 408 356 376 392 388 420 420 430 450 440 480 448 430 494 360 526 296 536L224 536C160 526 90 494 40 448 70 440 100 430 132 420 144 392 112 356 88 312 116 306 144 300 172 296 180 274 160 246 136 210 160 209 184 206 204 202 218 176 244 130 260 98Z" fill="url(#tree-fill)" stroke="url(#tree-rim)" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M260 98C276 130 302 176 316 202 336 206 360 209 384 210 360 246 340 274 348 296 376 300 404 306 432 312 408 356 376 392 388 420 420 430 450 440 480 448 430 494 360 526 296 536L260 536Z" fill="#bfe8ff" opacity=".04"/>
+
+                <!-- Снежные блики на лапах -->
+                <g fill="none" stroke="#d5e9ff" stroke-linecap="round" opacity=".38">
+                  <path d="M316 203C336 207 360 210 382 211" stroke-width="2.4"/>
+                  <path d="M204 203C184 207 160 210 138 211" stroke-width="1.8" opacity=".6"/>
+                  <path d="M432 313C408 357 378 392 389 419" stroke-width="2"/>
+                  <path d="M88 313C112 357 143 392 133 419" stroke-width="2.8"/>
+                  <path d="M480 449C431 493 361 525 298 535" stroke-width="2.6"/>
+                  <path d="M40 449C89 493 159 525 222 535" stroke-width="2" opacity=".65"/>
+                </g>
+
+                <!-- Гирлянды из бусин -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M196 238Q260 288 324 238" stroke="rgba(232,197,123,.22)" stroke-width="1"/>
+                  <path class="garland" d="M196 238Q260 288 324 238" stroke="#f4d792" stroke-width="3.4" stroke-dasharray=".1 11.5"/>
+                  <path d="M148 350Q260 412 372 350" stroke="rgba(232,197,123,.2)" stroke-width="1"/>
+                  <path class="garland garland--slow" d="M148 350Q260 412 372 350" stroke="#f4d792" stroke-width="3.4" stroke-dasharray=".1 11.5"/>
+                  <path d="M96 474Q260 552 424 474" stroke="rgba(232,197,123,.18)" stroke-width="1"/>
+                  <path class="garland garland--slower" d="M96 474Q260 552 424 474" stroke="#f4d792" stroke-width="3.4" stroke-dasharray=".1 11.5"/>
+                </g>
+
+                <!-- Искры вокруг ёлки -->
+                <g fill="#f6dca4">
+                  <path class="tree__spark" d="M116 142C117 151 121 155 130 156 121 157 117 161 116 170 115 161 111 157 102 156 111 155 115 151 116 142Z"/>
+                  <path class="tree__spark tree__spark--2" d="M408 152C409 159 412 162 419 163 412 164 409 167 408 174 407 167 404 164 397 163 404 162 407 159 408 152Z"/>
+                  <path class="tree__spark tree__spark--3" d="M62 328C63 336 66 339 74 340 66 341 63 344 62 352 61 344 58 341 50 340 58 339 61 336 62 328Z"/>
+                  <path class="tree__spark tree__spark--2" d="M462 350C463 356 466 359 472 360 466 361 463 364 462 370 461 364 458 361 452 360 458 359 461 356 462 350Z"/>
+                </g>
+
+                <!-- Подарки -->
+                <g class="tree__gifts">
+                  <rect x="326" y="548" width="60" height="38" rx="5" fill="url(#gift-red)"/>
+                  <rect x="352" y="548" width="8" height="38" fill="#e8c57b"/>
+                  <rect x="320" y="540" width="72" height="14" rx="4" fill="#c98f48"/>
+                  <rect x="352" y="540" width="8" height="14" fill="#f6e0ac"/>
+                  <path d="M356 540C338 524 326 530 336 542 342 547 350 544 356 540Z" fill="#e8c57b"/>
+                  <path d="M356 540C374 524 386 530 376 542 370 547 362 544 356 540Z" fill="#d5a557"/>
+
+                  <rect x="132" y="555" width="50" height="31" rx="5" fill="url(#gift-blue)"/>
+                  <rect x="153" y="555" width="7" height="31" fill="#e8c57b"/>
+                  <rect x="126" y="548" width="62" height="12" rx="4" fill="#8398bd"/>
+                  <rect x="153" y="548" width="7" height="12" fill="#f6e0ac"/>
+                  <path d="M156 548C142 535 132 540 140 550 145 554 151 551 156 548Z" fill="#e8c57b"/>
+                  <path d="M156 548C170 535 180 540 172 550 167 554 161 551 156 548Z" fill="#c99a4f"/>
+                </g>
+
+                <path d="M24 595Q260 577 496 595" fill="none" stroke="rgba(207,232,255,.22)" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- Звезда на макушке -->
+                <g class="tree__star">
+                  <circle cx="260" cy="64" r="58" fill="url(#tree-halo)"/>
+                  <path d="M260 20C263 48 276 61 304 64 276 67 263 80 260 108 257 80 244 67 216 64 244 61 257 48 260 20Z" fill="url(#tree-star-fill)"/>
+                  <path d="M260 40C262 55 269 62 284 64 269 66 262 73 260 88 258 73 251 66 236 64 251 62 258 55 260 40Z" fill="#fff3d6" transform="rotate(45 260 64)" opacity=".9"/>
+                  <circle cx="260" cy="64" r="5.5" fill="#fffaf0"/>
+                </g>
+              </svg>
+
+              <button class="ornament ornament--gold is-active" type="button" style="--x:50%;--y:33.1%;--delay:0s" data-wish="0" data-note="74" aria-pressed="true" aria-label="Шар 1: Сияйте ярче">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+              <button class="ornament ornament--ruby" type="button" style="--x:36.5%;--y:43.3%;--delay:-1.2s" data-wish="1" data-note="76" aria-pressed="false" aria-label="Шар 2: Тёплые встречи">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+              <button class="ornament ornament--sapphire" type="button" style="--x:63.8%;--y:44.3%;--delay:-2.4s" data-wish="2" data-note="78" aria-pressed="false" aria-label="Шар 3: Смелые мечты">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+              <button class="ornament ornament--emerald" type="button" style="--x:50.4%;--y:55.4%;--delay:-3.6s" data-wish="3" data-note="81" aria-pressed="false" aria-label="Шар 4: Спокойствие и сила">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+              <button class="ornament ornament--pearl" type="button" style="--x:29.8%;--y:66.9%;--delay:-4.8s" data-wish="4" data-note="83" aria-pressed="false" aria-label="Шар 5: Дорога перемен">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+              <button class="ornament ornament--violet" type="button" style="--x:70.4%;--y:67.2%;--delay:-2.9s" data-wish="5" data-note="86" aria-pressed="false" aria-label="Шар 6: Любовь и забота">
+                <span class="ornament__wire" aria-hidden="true"></span>
+                <span class="ornament__cap" aria-hidden="true"></span>
+                <span class="ornament__ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-snowflake"></use></svg></span>
+              </button>
+            </div>
+
+            <div class="wish-panel reveal" style="--reveal-delay:140ms">
+              <div class="wish-card" id="wish-card">
+                <div class="wish-card__top">
+                  <span class="wish-card__index" id="wish-index">01 / 06</span>
+                  <span class="wish-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use id="wish-icon-use" href="#icon-star-four"></use></svg>
+                  </span>
+                </div>
+                <span class="wish-card__ghost" id="wish-ghost" aria-hidden="true">01</span>
+                <div class="wish-card__body" id="wish-body" aria-live="polite" aria-atomic="true">
+                  <h3 class="wish-card__title" id="wish-title">Сияйте ярче</h3>
+                  <p class="wish-card__text" id="wish-text">Пусть в новом году будет больше поводов для гордости за себя. Пусть ваши идеи находят отклик, а смелость быть собой приносит радость и успех.</p>
+                </div>
+                <div class="wish-card__footer">
+                  <span>Пусть это обязательно сбудется</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star-four"></use></svg>
+                </div>
+              </div>
+
+              <div class="wish-actions">
+                <button class="btn-random" id="random-wish" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+                  <span>Выбрать шар за меня</span>
+                </button>
+                <span class="wish-actions__hint">или нажмите на любой шар на ёлке</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="postcard-section section" id="postcard" aria-labelledby="postcard-title">
+        <div class="postcard-section__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section__head section__head--center reveal">
+            <h2 class="section__title" id="postcard-title">Новогодняя <em>открытка</em></h2>
+          </div>
+
+          <article class="letter letter--wide reveal" style="--reveal-delay:120ms" aria-label="Поздравление с Новым годом">
+            <div class="letter__inner">
+              <div class="letter__head">
+                <span class="letter__label">Новогодняя открытка · <span data-new-year>2027</span></span>
+                <span class="letter__stamp-wrap" aria-hidden="true">
+                  <svg class="letter__postmark" viewBox="0 0 90 90" fill="none" stroke="currentColor" focusable="false">
+                    <circle cx="36" cy="45" r="24" stroke-width="1.2"/>
+                    <circle cx="36" cy="45" r="18" stroke-width="1" stroke-dasharray="2 4"/>
+                    <path d="M56 36c9-3 18-2 28 1M56 45c10-3 20-2 30 1M56 54c9-3 18-2 28 1" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M29 45h14M36 38v14" stroke-width="1.1" opacity=".7"/>
+                  </svg>
+                  <svg class="letter__stamp" viewBox="0 0 78 92" focusable="false">
+                    <rect x="4" y="4" width="70" height="84" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4.2" stroke-linecap="round"/>
+                    <rect x="11" y="11" width="56" height="70" rx="2.5" fill="var(--mood-soft)" stroke="currentColor" stroke-opacity=".45"/>
+                    <circle cx="39" cy="40" r="17" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+                    <use href="#icon-snowflake" x="27" y="28" width="24" height="24"/>
+                    <text x="39" y="70" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="2.4" fill="currentColor" font-family="Manrope, sans-serif">ПОЧТА</text>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="letter__body">
+                <p class="letter__text letter__salutation">Дорогие друзья!</p>
+                <p class="letter__text">Пусть этот год станет для вас годом добрых перемен и исполнения желаний. Пусть близкие будут рядом, здоровье не подводит, а каждый день находится повод для улыбки.</p>
+                <p class="letter__text">Оставьте в прошлом всё, что тревожило, и возьмите с собой только то, что согревает. Счастья, мира и чудес — самых простых и самых настоящих!</p>
+              </div>
+
+              <div class="letter__foot">
+                <span class="letter__sign">
+                  <span class="letter__sign-script">С теплом и верой в чудеса,</span>
+                  <span class="letter__sign-name">Зимняя сказка</span>
+                </span>
+                <span class="letter__seal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-star-four"></use></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <svg class="footer__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star-eight"></use></svg>
+        <p class="footer__title">С Новым годом!</p>
+        <p class="footer__text">Пусть он будет добрым к вам.</p>
+
+        <div class="footer__bottom">
+          <span>© <span data-new-year>2027</span> «Зимняя сказка»</span>
+          <span class="footer__made"><b>Сделано с теплом и вниманием к деталям от Пашки:)</b></span>
+          <a class="footer__top" href="#top">
+            <span>Наверх</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
