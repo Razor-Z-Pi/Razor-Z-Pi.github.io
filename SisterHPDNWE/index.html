@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения!!!</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+</button>
+
+<div class="bg-orbs">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<section>
+  <h1 class="hero-title" id="heroTitle">С Днём Рождения!!!</h1>
+  <div class="hero-name">Родная моя сестрёнка</div>
+  <p class="hero-sub">
+    Сегодня твой день)<br> День, когда мир стал чуть светлее,<br>
+    потому что в нём появилась ты)
+  </p>
+  <div class="scroll-hint">Листай вниз</div>
+</section>
+
+<section class="cake-section">
+  <div class="reveal">
+    <h2 class="hero-title" style="font-size: clamp(1.6rem,5vw,2.6rem);">Задуй свечи</h2>
+    <p class="hero-sub" style="margin-left:auto;margin-right:auto;">
+      Загадай желание и нажми на кнопку
+    </p>
+  </div>
+
+  <div class="cake-stage reveal">
+    <div class="candles">
+      <div class="candle">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+      <div class="candle">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+    </div>
+    <div class="icing"></div>
+    <div class="layer-top"></div>
+    <div class="layer-bottom"></div>
+    <div class="cake-plate"></div>
+  </div>
+
+  <button class="blow-btn reveal" id="blowBtn">Задуть свечи</button>
+  <div class="cake-status" id="cakeStatus"></div>
+</section>
+
+<section>
+  <div class="reveal">
+    <h2 class="hero-title" style="font-size: clamp(1.8rem,5vw,3rem);">Что я желаю тебе</h2>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9.5C1.5 7 4 4 7 4c2 0 3.5 1.5 5 3.5C13.5 5.5 15 4 17 4c3 0 5.5 3 4 7.5-2 5-9 9.5-9 9.5z"/></svg>
+      </div>
+      <h3>Здоровья</h3>
+      <p>Чтобы сил хватало на всё задуманное, а усталость всегда сменялась лёгкостью и хорошим настроением)</p>
+    </div>
+    <div class="card reveal" style="transition-delay:.1s">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.9-5 4.8 1.2 6.8L12 17.6 6 20.8 7.2 14l-5-4.8 6.9-.9z"/></svg>
+      </div>
+      <h3>Радости</h3>
+      <p>Больших событий и маленьких приятных мелочей, которые складываются в ощущение счастья каждый день)</p>
+    </div>
+    <div class="card reveal" style="transition-delay:.2s">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h3>Любви</h3>
+      <p>Настоящей, взаимной и бережной. Чтобы рядом были люди, которые ценят и понимают тебя с полуслова)</p>
+    </div>
+    <div class="card reveal" style="transition-delay:.3s">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+      </div>
+      <h3>Смелости</h3>
+      <p>Мечтай, пробуй, ошибайся и снова иди вперёд) У тебя всё получится, я в этом уверен)</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="message-box reveal">
+    <p>
+      <strong>Света,</strong> ты — человек, с которым связано столько тёплого,
+      что это не уместить в несколько строк) Ты умеешь поддержать, когда трудно,
+      и разделить радость так искренне, что она становится вдвое больше)
+    </p>
+    <p>
+      Пусть этот год принесёт тебе <strong>больше поводов для улыбки</strong>,
+      верных людей рядом и уверенности в себе) Ты достойна всего самого хорошего —
+      помни об этом всегда)
+    </p>
+    <p>
+      Спасибо, что ты есть. С праздником, родная.
+    </p>
+    <div class="signature">— с любовью, твой брат Пашка:)</div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <h2 class="final-title">Будь счастлива</h2>
+    <p class="hero-sub" style="margin-left:auto;margin-right:auto;">
+      Сегодня и каждый следующий день:)
+    </p>
+    <button class="btn" id="finalBtn">Запустить салют</button>
+  </div>
+</section>
+
+<script src="./script.js"></script>
+</body>
+</html>
